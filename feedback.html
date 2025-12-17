@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — RentEasy</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">📝 RentEasy — Feedback</div>
+  <button onclick="history.back()" class="btn">Back</button>
+</div>
+
+<div class="center">
+  <div class="card" style="width:420px">
+    <h2>Feedback Form</h2>
+
+    <label>Name</label>
+    <input id="name">
+
+    <label>Email</label>
+    <input id="email">
+
+    <label>Rating</label>
+    <select id="rating">
+      <option>Excellent</option>
+      <option>Good</option>
+      <option>Average</option>
+      <option>Poor</option>
+    </select>
+
+    <label>Feedback</label>
+    <textarea id="msg"
+      style="width:100%;min-height:90px;padding:8px"></textarea>
+
+    <button onclick="submitFeedback()" class="btn" style="margin-top:12px;width:100%">
+      Submit
+    </button>
+
+    <p id="done" class="muted" style="display:none;color:green;margin-top:8px">
+      ✔ Feedback submitted
+    </p>
+  </div>
+</div>
+
+<script>
+function submitFeedback(){
+  const fb = {
+    name: name.value,
+    email: email.value,
+    rating: rating.value,
+    msg: msg.value,
+    date: new Date().toLocaleString()
+  };
+
+  const list = JSON.parse(localStorage.getItem("renteasy_feedback") || "[]");
+  list.unshift(fb);
+  localStorage.setItem("renteasy_feedback", JSON.stringify(list));
+
+  done.style.display = "block";
+  name.value = email.value = msg.value = "";
+}
+</script>
+
+</body>
+</html>

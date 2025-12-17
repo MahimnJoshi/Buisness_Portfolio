@@ -1,0 +1,260 @@
+/* ===== GLOBAL RESET (IMPORTANT) ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== ROOT VARIABLES ===== */
+:root{
+  --accent:#2563eb;
+  --shadow:0 8px 20px rgba(0,0,0,0.2);
+  --radius:12px;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+    url("buisness_background.png") center/cover fixed;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  background:rgba(255,255,255,0.85);
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:var(--shadow);
+}
+
+.brand{
+  font-weight:800;
+  font-size:20px;
+}
+
+/* ===== LAYOUT ===== */
+.center{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.container{
+  max-width:1100px;
+  margin:20px auto;
+  padding:10px;
+}
+
+.two-col{
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:16px;
+}
+
+@media(max-width:900px){
+  .two-col{ grid-template-columns:1fr; }
+}
+
+/* ===== CARD ===== */
+.card{
+  background:rgba(255,255,255,0.92);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.login-card{
+  width:340px;
+}
+
+/* ===== FORM ELEMENTS ===== */
+label{
+  display:block;
+  margin-top:10px;
+  font-size:14px;
+}
+
+input,
+select{
+  width:100%;
+  padding:8px 10px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+input:focus,
+select:focus{
+  border-color:var(--accent);
+  outline:none;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn.ghost{
+  background:transparent;
+  color:#000;
+  border:1px solid #ccc;
+}
+
+/* ===== LISTINGS GRID (CUSTOMER) ===== */
+.listings-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+@media(max-width:700px){
+  .listings-grid{ grid-template-columns:1fr; }
+}
+
+/* ===== PG BOX (CUSTOMER) ===== */
+.pg-box{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.95);
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:0.25s ease;
+}
+
+.pg-box:hover{
+  transform:translateY(-2px);
+}
+
+.pg-box.selected{
+  border-color:var(--accent);
+  background:#eef2ff;
+}
+
+.pg-img{
+  width:90px;
+  height:70px;
+  border-radius:10px;
+  background:#e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.pg-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.pg-title{
+  font-size:17px;
+  font-weight:800;
+}
+
+.pg-info{
+  font-size:13px;
+  color:#555;
+}
+
+/* ===== SUMMARY BOX ===== */
+.summary-box{
+  margin-top:14px;
+  background:rgba(255,255,255,0.95);
+  padding:14px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+}
+
+/* ===== OWNER LISTING CARD (BEAUTIFUL) ===== */
+.owner-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.owner-box:hover {
+  transform: translateY(-3px);
+}
+
+.owner-img {
+  width: 90px;
+  height: 70px;
+  border-radius: 12px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+.owner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.owner-details {
+  flex: 1;
+}
+
+.owner-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.owner-rent {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 4px;
+}
+
+.owner-meta {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.owner-actions button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  margin-left: 6px; /* ✅ ADDED */
+}
+
+.owner-actions button:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* ===== TEXT UTIL ===== */
+.muted{
+  font-size:13px;
+  color:#555;
+}

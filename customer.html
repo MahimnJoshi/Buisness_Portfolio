@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer — RentEasy</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">RentEasy — Customer</div>
+  <div>
+    <a href="feedback.html" class="btn ghost" style="margin-right:8px">Feedback</a>
+    <button id="logout" class="btn">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+  <div id="listings" class="listings-grid"></div>
+
+  <div id="summary" class="summary-box" style="display:none">
+    <h3>Selected PG</h3>
+    <p><b>Name:</b> <span id="sumName"></span></p>
+    <p><b>Rent:</b> ₹ <span id="sumRent"></span></p>
+    <p><b>Mobile:</b> <span id="sumMobile"></span></p>
+  </div>
+</div>
+
+<script src="customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner — RentEasy</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">🏠 RentEasy — Owner Dashboard</div>
+  <div>
+    <a href="feedback.html" class="btn ghost" style="margin-right:8px">Feedback</a>
+    <button id="logout" class="btn">Logout</button>
+  </div>
+</div>
+
+<div class="container two-col">
+
+  <div>
+    <div class="card" style="margin-bottom:14px">
+      <h3>Owner Stats</h3>
+      <p>Total Listings: <b id="totalPG">0</b></p>
+      <p>Average Rent: ₹ <b id="avgRent">0</b></p>
+    </div>
+
+    <div class="card">
+      <h3 id="formTitle">Add PG / Flat</h3>
+
+      <label>Property Name</label>
+      <input id="title">
+
+      <label>Location</label>
+      <input id="location">
+
+      <label>Monthly Rent (₹)</label>
+      <input id="price" type="number">
+
+      <label>Type</label>
+      <select id="type">
+        <option>PG</option>
+        <option>Shared Room</option>
+        <option>Single Room</option>
+      </select>
+
+      <label>Mobile</label>
+      <input id="mobile">
+
+      <label>Upload Image</label>
+      <input id="imageFile" type="file" accept="image/*">
+
+      <button id="saveBtn" class="btn" style="margin-top:14px;width:100%">
+        Save Listing
+      </button>
+
+      <button id="cancelEdit" class="btn ghost"
+              style="margin-top:10px;width:100%;display:none">
+        Cancel Edit
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your Listings</h3>
+    <div id="listingsHolder"></div>
+  </div>
+
+</div>
+
+<script src="owner.js"></script>
+</body>
+</html>

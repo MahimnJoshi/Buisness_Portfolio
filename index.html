@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RentEasy — Login</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="center">
+  <div class="card login-card">
+    <h2 style="text-align:center">RentEasy Login</h2>
+
+    <label>Email</label>
+    <input id="email" type="text" placeholder="example@gmail.com">
+
+    <label>Password</label>
+    <input id="pass" type="password">
+
+    <label>Login As</label>
+    <select id="role">
+      <option value="customer">Customer</option>
+      <option value="owner">Owner</option>
+    </select>
+
+    <button id="loginBtn" class="btn" style="margin-top:12px;width:100%">
+      Login
+    </button>
+
+    <p class="muted" style="text-align:center;margin-top:8px">
+      <a href="feedback.html">Give Feedback</a>
+    </p>
+  </div>
+</div>
+
+<script>
+document.getElementById("loginBtn").onclick = () => {
+  const email = document.getElementById("email").value.trim();
+  const role = document.getElementById("role").value;
+  const pattern = /^[a-z0-9]+@gmail\.com$/;
+
+  if (!pattern.test(email)) {
+    alert("Enter lowercase gmail only");
+    return;
+  }
+
+  localStorage.setItem("renteasy_user_v2", JSON.stringify({ email, role }));
+  location.href = role === "owner" ? "owner.html" : "customer.html";
+};
+</script>
+
+</body>
+</html>
